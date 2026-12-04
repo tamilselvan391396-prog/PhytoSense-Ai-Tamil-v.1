@@ -1,0 +1,84 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f2b"><meta name="description" content="Bilingual Tamil and English AI field assistant for farmers">
+<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
+<title>PhytoSense | உழவர் AI</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">🌱</div><div><b>PhytoSense</b><small>உழவர் AI • FARMER FIELD ASSISTANT</small></div></div>
+  <div class="head-actions"><select id="language" aria-label="Language"><option value="ta">தமிழ்</option><option value="en">English</option><option value="auto">Auto</option></select><button id="installBtn" class="ghost" hidden>＋ App</button></div>
+</header>
+<main>
+<section class="hero">
+ <div><span class="eyebrow" data-ta="ஸ்மார்ட் விவசாயம் • ஆரோக்கியமான பயிர்கள்" data-en="SMART FARMING • HEALTHIER CROPS">ஸ்மார்ட் விவசாயம் • ஆரோக்கியமான பயிர்கள்</span>
+ <h1 data-ta="உங்கள் பயிருக்கு, ஒரு புத்திசாலி துணை." data-en="A smarter companion for your farm.">உங்கள் பயிருக்கு, ஒரு புத்திசாலி துணை.</h1>
+ <p data-ta="பயிர் நோய், பூச்சி, மண், வானிலை, நீர்ப்பாசனம் மற்றும் பாரம்பரிய மூலிகை வழிமுறைகள் — ஒரே இடத்தில்." data-en="Crop health, pests, soil, weather, irrigation and traditional plant practices — in one place.">பயிர் நோய், பூச்சி, மண், வானிலை, நீர்ப்பாசனம் மற்றும் பாரம்பரிய மூலிகை வழிமுறைகள் — ஒரே இடத்தில்.</p>
+ <div class="hero-tags"><span>📷 Plant scan</span><span>🌦️ Weather</span><span>💧 Water reminders</span><span>தமிழ் + English</span></div></div>
+ <div class="hero-art">🌾<span>🌿</span></div>
+</section>
+
+<section class="location card">
+ <div><div class="section-kicker" data-ta="உங்கள் பண்ணை இடம்" data-en="YOUR FARM LOCATION">உங்கள் பண்ணை இடம்</div><h2 id="placeText" data-ta="இடத்தை அமைக்கவும்" data-en="Set your location">இடத்தை அமைக்கவும்</h2><p id="coords">Location helps with local weather and crop advice.</p></div>
+ <div class="loc-actions"><button id="locBtn" class="primary">📍 <span data-ta="என் இடம்" data-en="Use my location">என் இடம்</span></button><input id="manualPlace" placeholder="Village / District / State"><button id="savePlace" class="secondary" data-ta="சேமி" data-en="Save">சேமி</button></div>
+</section>
+
+<section class="grid">
+ <article class="card weather">
+  <div class="section-kicker" data-ta="உள்ளூர் வானிலை" data-en="LOCAL WEATHER">உள்ளூர் வானிலை</div><div class="weather-main"><div><div id="temp" class="temperature">--°</div><div id="weatherDesc">Get your location</div></div><div class="weather-icon">⛅</div></div>
+  <div class="weather-stats"><div><small>💧 Humidity</small><b id="humidity">--</b></div><div><small>🌧️ Rain chance</small><b id="rain">--</b></div><div><small>💨 Wind</small><b id="wind">--</b></div></div>
+  <div id="forecast" class="forecast"></div>
+ </article>
+ <article class="card reminders">
+  <div class="section-kicker" data-ta="நீர்ப்பாசன நினைவூட்டல்" data-en="WATERING REMINDER">நீர்ப்பாசன நினைவூட்டல்</div><h2 data-ta="நீர் விட மறக்காதீர்கள்" data-en="Never miss watering">நீர் விட மறக்காதீர்கள்</h2>
+  <p data-ta="பயிர் மற்றும் நேரத்தை அமைக்கவும். உங்கள் சாதனத்தில் நினைவூட்டல் வரும்." data-en="Set your crop and time. A reminder will appear on this device.">பயிர் மற்றும் நேரத்தை அமைக்கவும். உங்கள் சாதனத்தில் நினைவூட்டல் வரும்.</p>
+  <div class="form-row"><input id="waterCrop" placeholder="Crop / பயிர் (e.g. Tomato)"><input id="waterTime" type="time" value="06:00"></div>
+  <div class="form-row"><select id="waterDays"><option value="daily">Every day / தினமும்</option><option value="alternate">Alternate days / ஒரு நாள் விட்டு</option></select><button id="addReminder" class="primary">＋ Add</button></div>
+  <div id="reminderList" class="reminder-list"></div><small class="muted">Reminders work while this app is allowed to send notifications; browser/device settings may restrict background alerts.</small>
+ </article>
+</section>
+
+<section class="grid">
+ <article class="card scan">
+  <div class="section-kicker" data-ta="பயிர் ஆரோக்கியம்" data-en="CROP HEALTH">பயிர் ஆரோக்கியம்</div><h2 data-ta="இலை அல்லது செடியை ஸ்கேன் செய்யுங்கள்" data-en="Scan a leaf or plant">இலை அல்லது செடியை ஸ்கேன் செய்யுங்கள்</h2>
+  <p data-ta="பாதிக்கப்பட்ட இலையின் தெளிவான புகைப்படத்தை பதிவேற்றவும்." data-en="Upload a clear photo of the affected leaf.">பாதிக்கப்பட்ட இலையின் தெளிவான புகைப்படத்தை பதிவேற்றவும்.</p>
+  <input id="cropName" placeholder="Crop name / பயிர் பெயர்"><input id="plantImage" type="file" accept="image/*" capture="environment">
+  <button id="analyzeBtn" class="primary wide">📷 <span data-ta="படத்தை ஆய்வு செய்" data-en="Analyze plant photo">படத்தை ஆய்வு செய்</span></button><div id="plantResult" class="result" hidden></div>
+ </article>
+ <article class="card">
+  <div class="section-kicker" data-ta="பூச்சி ஒலி" data-en="INSECT SOUND">பூச்சி ஒலி</div><h2 data-ta="வயல் ஒலியை பதிவு செய்யுங்கள்" data-en="Record field sounds">வயல் ஒலியை பதிவு செய்யுங்கள்</h2>
+  <p data-ta="இந்த பதிப்பில் ஒலி பதிவு விரைவில் சேர்க்கப்படும். பூச்சி/சேத அறிகுறிகளை விவரித்து AI-யிடம் கேளுங்கள்." data-en="Audio screening is planned for the next version. Describe insect activity to the assistant below.">இந்த பதிப்பில் ஒலி பதிவு விரைவில் சேர்க்கப்படும். பூச்சி/சேத அறிகுறிகளை விவரித்து AI-யிடம் கேளுங்கள்.</p>
+  <div class="sound-card">🎙️ <span data-ta="ஒலி அறிகுறிகளை விவரிக்கவும்" data-en="Describe the sound or insect activity">ஒலி அறிகுறிகளை விவரிக்கவும்</span></div>
+  <div class="section-kicker" data-ta="பாரம்பரிய தாவர வழிமுறைகள்" data-en="TRADITIONAL PLANT PRACTICES">பாரம்பரிய தாவர வழிமுறைகள்</div>
+  <p data-ta="வேப்பம், புங்கம் மற்றும் உள்ளூர் தாவர வழிமுறைகள் பற்றி கேளுங்கள். இவை பாரம்பரிய தகவல்கள் மட்டுமே; உறுதியான சிகிச்சை அல்ல." data-en="Ask about neem, pongamia and local plant practices. These are traditional references, not proven cures.">வேப்பம், புங்கம் மற்றும் உள்ளூர் தாவர வழிமுறைகள் பற்றி கேளுங்கள். இவை பாரம்பரிய தகவல்கள் மட்டுமே; உறுதியான சிகிச்சை அல்ல.</p>
+ </article>
+</section>
+
+<section class="card assistant">
+ <div class="assistant-head"><div><div class="section-kicker" data-ta="உழவர் AI உதவியாளர்" data-en="FARMER AI ASSISTANT">உழவர் AI உதவியாளர்</div><h2 data-ta="விவசாயம் பற்றி எதையும் கேளுங்கள்" data-en="Ask anything about farming">விவசாயம் பற்றி எதையும் கேளுங்கள்</h2></div><span class="online">● AI assistant</span></div>
+ <div class="quick-prompts">
+  <button data-q-ta="என் தக்காளி இலைகளில் மஞ்சள் நிறம் வருகிறது. என்ன செய்யலாம்?" data-q-en="My tomato leaves are turning yellow. What should I do?">🍅 Leaf yellowing</button>
+  <button data-q-ta="வேப்பிலை சார்ந்த பாரம்பரிய பூச்சி மேலாண்மை முறைகள் என்ன?" data-q-en="What are traditional neem-based pest management practices?">🌿 Neem practices</button>
+  <button data-q-ta="மழை வர வாய்ப்பு இருந்தால் நீர்ப்பாசனம் செய்யலாமா?" data-q-en="Should I irrigate if rain is expected?">🌧️ Irrigation</button>
+  <button data-q-ta="மண்ணின் ஆரோக்கியத்தை எப்படி மேம்படுத்துவது?" data-q-en="How can I improve soil health?">🪴 Soil health</button>
+ </div>
+ <div id="chatMessages" class="chat-messages"><div class="bubble bot" data-ta="வணக்கம்! உங்கள் பயிர், மண், நீர், பூச்சி அல்லது வானிலை பற்றி கேளுங்கள்." data-en="Vanakkam! Ask me about your crop, soil, water, pests or weather.">வணக்கம்! உங்கள் பயிர், மண், நீர், பூச்சி அல்லது வானிலை பற்றி கேளுங்கள்.</div></div>
+ <form id="chatForm" class="chat-form"><textarea id="chatInput" rows="2" placeholder="உங்கள் கேள்வியை இங்கே எழுதுங்கள்... / Type your question..."></textarea><button class="primary" type="submit">➤</button></form>
+ <small class="muted">AI guidance can be wrong. Confirm pesticide, disease and high-cost decisions with TNAU / KVK / local Agriculture Department.</small>
+</section>
+
+<section class="card info">
+ <div class="section-kicker" data-ta="விவசாய தகவல்" data-en="FARMER TOOLKIT">விவசாய தகவல்</div><div class="info-grid">
+  <div>🌱 <b data-ta="பயிர் திட்டமிடல்" data-en="Crop planning">பயிர் திட்டமிடல்</b><small data-ta="பருவம், நீர், மண் அடிப்படையில்" data-en="Based on season, water and soil">பருவம், நீர், மண் அடிப்படையில்</small></div>
+  <div>🧪 <b data-ta="மண் & ஊட்டச்சத்து" data-en="Soil & nutrients">மண் & ஊட்டச்சத்து</b><small data-ta="மண் பரிசோதனை வழிகாட்டல்" data-en="Soil testing guidance">மண் பரிசோதனை வழிகாட்டல்</small></div>
+  <div>🐛 <b data-ta="பூச்சி மேலாண்மை" data-en="Pest management">பூச்சி மேலாண்மை</b><small data-ta="ஒருங்கிணைந்த பூச்சி மேலாண்மை" data-en="Integrated pest management">ஒருங்கிணைந்த பூச்சி மேலாண்மை</small></div>
+  <div>🌾 <b data-ta="அறுவடை & சந்தை" data-en="Harvest & markets">அறுவடை & சந்தை</b><small data-ta="சேமிப்பு, தரம், விற்பனை" data-en="Storage, quality and selling">சேமிப்பு, தரம், விற்பனை</small></div>
+ </div>
+</section>
+<footer>PhytoSense • Built for Tamil farmers • தமிழ் + English<br><small>Traditional practices are presented for cultural/agricultural awareness, not as guaranteed treatment.</small></footer>
+</main>
+<script src="/app.js"></script>
+</body></html>

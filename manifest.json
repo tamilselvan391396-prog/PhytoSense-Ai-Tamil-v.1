@@ -1,0 +1,10 @@
+{
+  "name": "PhytoSense Tamil Farmer AI",
+  "short_name": "PhytoSense",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7ef",
+  "theme_color": "#173f2b",
+  "description": "Tamil and English AI field assistant for farmers",
+  "icons": []
+}
